@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 
 const remediation =
-  'npm uninstall @shopify/shop-cli && npm install --save-exact @shopify/shop@1.3.0 && npm exec --no -- shop skill --install'
+  'npm rm -g @shopify/shop-cli && npm i -g @shopify/shop@latest && shop skill --install'
+const pnpmRemediation =
+  'pnpm rm -g @shopify/shop-cli && pnpm add -g @shopify/shop@latest && shop skill --install'
 
 process.stderr.write(
   '@shopify/shop-cli has been replaced by @shopify/shop.\n' +
-    'Use Node.js 22.21.0 or later in the 22 series, or Node.js 24.5.0 or later.\n' +
-    'Run these commands from your npm project:\n' +
-    remediation + '\n'
+    'Run: ' + remediation + '\n' +
+    'If you installed @shopify/shop-cli with pnpm, run: ' + pnpmRemediation + '\n' +
+    '@shopify/shop requires Node.js 22.21.0 or later in the 22 series, or Node.js 24.5.0 or later.\n'
 )
 process.stdout.write(
   JSON.stringify({
