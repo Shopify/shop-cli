@@ -1,5 +1,9 @@
 # @shopify/shop-cli
 
+## 0.3.0
+
+- Replace the CLI with a migration notice for `@shopify/shop`.
+
 ## 0.2.0
 
 ### Minor Changes
